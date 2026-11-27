@@ -1,0 +1,1751 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>e-LKPD Interaktif Eksponen Kelas X — NADIVA ANGEL</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: radial-gradient(circle at 12% 15%, #581c87 0%, #1e1b4b 45%, #831843 100%);
+            min-height: 100vh;
+            color: #fdf4ff;
+            overflow-x: hidden;
+        }
+        .font-math { font-family: 'JetBrains Mono', monospace; }
+
+        /* Purple & Pink Glassmorphism */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border: 1px solid rgba(244, 114, 182, 0.35);
+            box-shadow: 0 22px 55px rgba(24, 9, 44, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+        }
+
+        .glass-card-light {
+            background: rgba(255, 255, 255, 0.97);
+            backdrop-filter: blur(18px);
+            border: 1px solid rgba(245, 208, 254, 0.95);
+            box-shadow: 0 22px 50px rgba(88, 28, 135, 0.28);
+            color: #1e1b4b;
+        }
+
+        /* Pastel Reminder Cards (Classroom Math Encouragement) */
+        .pastel-card-blue {
+            background: linear-gradient(180deg, #eff6ff 0%, #ffffff 65%);
+            border: 1.5px solid #bfdbfe;
+            box-shadow: 0 10px 26px rgba(30, 27, 75, 0.22);
+        }
+        .pastel-card-pink {
+            background: linear-gradient(180deg, #fdf2f8 0%, #ffffff 65%);
+            border: 1.5px solid #fbcfe8;
+            box-shadow: 0 10px 26px rgba(30, 27, 75, 0.22);
+        }
+        .pastel-card-purple {
+            background: linear-gradient(180deg, #faf5ff 0%, #ffffff 65%);
+            border: 1.5px solid #e9d5ff;
+            box-shadow: 0 10px 26px rgba(30, 27, 75, 0.22);
+        }
+
+        /* Smooth Floating & Sticker Animations */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) translateX(0px) scale(1); }
+            50% { transform: translateY(-22px) translateX(12px) scale(1.06); }
+        }
+        @keyframes floatReverse {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(18px) rotate(7deg); }
+        }
+        @keyframes stickerWobble {
+            0%, 100% { transform: translateY(0px) rotate(-6deg) scale(1); }
+            25% { transform: translateY(-12px) rotate(6deg) scale(1.08); }
+            50% { transform: translateY(-4px) rotate(-4deg) scale(1.02); }
+            75% { transform: translateY(-14px) rotate(8deg) scale(1.09); }
+        }
+        @keyframes fadeUp {
+            0% { opacity: 0; transform: translateY(16px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-float-slow { animation: floatSlow 8.5s ease-in-out infinite; }
+        .animate-float-reverse { animation: floatReverse 10s ease-in-out infinite; }
+        .emoji-sticker {
+            animation: stickerWobble 5.5s ease-in-out infinite;
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+            cursor: pointer;
+            user-select: none;
+        }
+        .emoji-sticker:hover {
+            transform: scale(1.35) rotate(12deg) !important;
+        }
+        .page-enter { animation: fadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+        /* 3D Card Flip */
+        .perspective-container { perspective: 1400px; }
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform-style: preserve-3d;
+        }
+        .card-inner.is-flipped { transform: rotateY(180deg); }
+        .card-face {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1.5rem;
+        }
+        .card-back { transform: rotateY(180deg); }
+
+        .custom-scroll::-webkit-scrollbar { width: 5px; height: 5px; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: rgba(236, 72, 153, 0.55); border-radius: 999px; }
+
+        /* Print Report Sheet */
+        #print-report-sheet { display: none; }
+        @media print {
+            body { background: #ffffff !important; color: #0f172a !important; }
+            .no-print, #app-shell, footer, #floating-stickers-layer { display: none !important; }
+            #print-report-sheet { display: block !important; padding: 16px 24px; }
+            .print-avoid-break { break-inside: avoid; page-break-inside: avoid; }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-pink-500 selection:text-white flex flex-col justify-between">
+
+    <!-- FLOATING EXPONENT & SPLDV MATH BACKGROUND + BOKEH -->
+    <div class="no-print fixed inset-0 overflow-hidden pointer-events-none -z-10">
+        <div class="absolute -top-24 -left-20 w-[26rem] h-[26rem] bg-fuchsia-600/25 rounded-full blur-3xl animate-float-slow"></div>
+        <div class="absolute top-1/3 -right-24 w-[26rem] h-[26rem] bg-pink-500/25 rounded-full blur-3xl animate-float-reverse"></div>
+        <div class="absolute -bottom-24 left-1/4 w-[30rem] h-[30rem] bg-purple-600/30 rounded-full blur-3xl animate-float-slow"></div>
+
+        <!-- Rumus Eksponen Melayang -->
+        <span class="font-math font-bold text-pink-300/20 text-2xl sm:text-4xl absolute top-14 left-[6%] animate-float-slow">a<sup>m</sup> &middot; a<sup>n</sup> = a<sup>m+n</sup></span>
+        <span class="font-math font-bold text-fuchsia-300/20 text-2xl sm:text-4xl absolute top-28 right-[8%] animate-float-reverse">(a<sup>m</sup>)<sup>n</sup> = a<sup>m&middot;n</sup></span>
+        <span class="font-math font-bold text-purple-200/20 text-xl sm:text-3xl absolute top-1/2 left-[4%] animate-float-reverse">f(x) = k &middot; a<sup>x</sup></span>
+        <span class="font-math font-bold text-pink-200/20 text-xl sm:text-3xl absolute top-[58%] right-[5%] animate-float-slow">a<sup>&minus;n</sup> = 1 / a<sup>n</sup></span>
+
+        <!-- Elemen Matematika SPLDV Melayang -->
+        <span class="font-math font-bold text-violet-300/15 text-2xl sm:text-3xl absolute bottom-24 left-[8%] animate-float-slow">2x + 3y = 12</span>
+        <span class="font-math font-bold text-rose-300/15 text-xl sm:text-3xl absolute bottom-16 right-[10%] animate-float-reverse">x &minus; y = 4 &bull; {(x, y)}</span>
+        <span class="font-math font-bold text-fuchsia-200/15 text-xl sm:text-2xl absolute top-44 left-[42%] animate-float-slow">ax + by = c</span>
+
+        <!-- Decorative Animated Exponential Curve SVG -->
+        <svg class="absolute bottom-6 left-1/2 -translate-x-1/2 w-[340px] sm:w-[500px] h-32 opacity-20" viewBox="0 0 400 120" fill="none">
+            <path d="M10 110 L390 110" stroke="#f9a8d4" stroke-width="1.5" stroke-dasharray="4 4"/>
+            <path d="M60 10 L60 115" stroke="#f9a8d4" stroke-width="1.5" stroke-dasharray="4 4"/>
+            <path d="M20 106 Q 160 104, 240 75 T 370 12" stroke="#f472b6" stroke-width="3.5" fill="none"/>
+            <circle cx="240" cy="75" r="5" fill="#fdf4ff"/>
+        </svg>
+    </div>
+
+    <!-- INTERACTIVE FLOATING EMOJI STICKERS LAYER -->
+    <div id="floating-stickers-layer" class="no-print fixed inset-0 pointer-events-none z-20 overflow-hidden">
+        <div onclick="popStickerToast('Semangat belajar Eksponen bareng Kak Nadiva Angel! ✨')" style="animation-delay: 0s;" class="emoji-sticker pointer-events-auto hidden md:flex items-center justify-center w-11 h-11 rounded-2xl bg-white/15 backdrop-blur-md border border-pink-300/40 text-2xl shadow-lg absolute top-24 left-5" title="Klik Stiker!">✨</div>
+        <div onclick="popStickerToast('Pangkat makin tinggi, pemahaman makin melesat! 🚀')" style="animation-delay: 1.2s;" class="emoji-sticker pointer-events-auto hidden md:flex items-center justify-center w-11 h-11 rounded-2xl bg-white/15 backdrop-blur-md border border-purple-300/40 text-2xl shadow-lg absolute top-44 right-6" title="Klik Stiker!">🚀</div>
+        <div onclick="popStickerToast('Teliti cek basis bilangan berpangkat ya! 🧮')" style="animation-delay: 2.1s;" class="emoji-sticker pointer-events-auto hidden md:flex items-center justify-center w-11 h-11 rounded-2xl bg-white/15 backdrop-blur-md border border-pink-300/40 text-2xl shadow-lg absolute bottom-28 left-6" title="Klik Stiker!">🧮</div>
+        <div onclick="popStickerToast('Kamu hebat! Matematika itu seru kalau dipahami langkahnya 💜')" style="animation-delay: 0.8s;" class="emoji-sticker pointer-events-auto hidden md:flex items-center justify-center w-11 h-11 rounded-2xl bg-white/15 backdrop-blur-md border border-fuchsia-300/40 text-2xl shadow-lg absolute bottom-24 right-6" title="Klik Stiker!">💜</div>
+    </div>
+
+    <!-- Sticker Toast Popup -->
+    <div id="sticker-toast" class="no-print fixed bottom-20 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-2.5 rounded-full bg-gradient-to-r from-purple-600 to-pink-500 text-white text-xs sm:text-sm font-extrabold shadow-2xl border border-white/30">
+    </div>
+
+    <!-- MAIN APP SHELL -->
+    <div id="app-shell" class="flex-1 flex flex-col w-full max-w-5xl mx-auto px-4 py-4 sm:py-6 relative z-10">
+
+        <!-- TOP HEADER & 7-PAGE NAVIGATION BAR -->
+        <header class="glass-panel rounded-3xl p-4 sm:p-5 mb-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3.5 border-b border-pink-200/15">
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-purple-600 via-fuchsia-500 to-pink-500 flex items-center justify-center text-white font-extrabold text-lg shadow-lg border border-white/30 shrink-0">
+                        NA
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <h1 class="text-base sm:text-lg font-extrabold text-white tracking-tight">e-LKPD Interaktif Eksponen</h1>
+                            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-pink-500/30 text-pink-100 border border-pink-300/40">Kelas X SMA</span>
+                        </div>
+                        <p class="text-xs text-pink-200/90">Tutor: <span class="font-extrabold text-white">NADIVA ANGEL</span> &bull; Bilangan Berpangkat &amp; Fungsi Eksponensial</p>
+                    </div>
+                </div>
+
+                <!-- Student Identity Quick Pill -->
+                <div class="flex items-center gap-2 bg-purple-950/60 border border-pink-400/35 rounded-2xl px-3.5 py-2">
+                    <i data-lucide="user-check" class="w-4 h-4 text-pink-300 shrink-0"></i>
+                    <span id="header-student-badge" class="text-xs font-bold text-pink-100 truncate max-w-[220px]">
+                        Siswa: Belum diisi
+                    </span>
+                </div>
+            </div>
+
+            <!-- 7-PAGE STEPPER NAVIGATION -->
+            <nav class="pt-3.5 overflow-x-auto custom-scroll" aria-label="Navigasi 7 Halaman e-LKPD">
+                <div class="flex items-center gap-1.5 min-w-max">
+                    <button type="button" onclick="goToPage(1)" id="nav-btn-1" class="nav-pill px-3 py-2 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5">
+                        <span class="w-5 h-5 rounded-lg bg-white/20 flex items-center justify-center text-[11px]">1</span>
+                        <span>Panduan e-LKPD</span>
+                    </button>
+                    <button type="button" onclick="goToPage(2)" id="nav-btn-2" class="nav-pill px-3 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5">
+                        <span class="w-5 h-5 rounded-lg bg-white/15 flex items-center justify-center text-[11px]">2</span>
+                        <span>Tujuan</span>
+                    </button>
+                    <button type="button" onclick="goToPage(3)" id="nav-btn-3" class="nav-pill px-3 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5">
+                        <span class="w-5 h-5 rounded-lg bg-white/15 flex items-center justify-center text-[11px]">3</span>
+                        <span>Apersepsi</span>
+                    </button>
+                    <button type="button" onclick="goToPage(4)" id="nav-btn-4" class="nav-pill px-3 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5">
+                        <span class="w-5 h-5 rounded-lg bg-white/15 flex items-center justify-center text-[11px]">4</span>
+                        <span>Eksplorasi Konsep</span>
+                    </button>
+                    <button type="button" onclick="goToPage(5)" id="nav-btn-5" class="nav-pill px-3 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5">
+                        <span class="w-5 h-5 rounded-lg bg-white/15 flex items-center justify-center text-[11px]">5</span>
+                        <span>Masalah &amp; Metode Eksponen</span>
+                    </button>
+                    <button type="button" onclick="goToPage(6)" id="nav-btn-6" class="nav-pill px-3 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5">
+                        <span class="w-5 h-5 rounded-lg bg-white/15 flex items-center justify-center text-[11px]">6</span>
+                        <span>Evaluasi</span>
+                    </button>
+                    <button type="button" onclick="goToPage(7)" id="nav-btn-7" class="nav-pill px-3 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5">
+                        <span class="w-5 h-5 rounded-lg bg-white/15 flex items-center justify-center text-[11px]">7</span>
+                        <span>Refleksi</span>
+                    </button>
+                </div>
+            </nav>
+        </header>
+
+        <!-- =====================================================================
+             HALAMAN 1: PANDUAN e-LKPD & PERKENALAN TUTOR NADIVA ANGEL
+             ===================================================================== -->
+        <section id="page-1" class="lkpd-page page-enter flex-1 flex flex-col justify-between">
+            <div class="glass-panel rounded-[2rem] p-6 sm:p-8 space-y-6">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="px-3.5 py-1 rounded-full bg-pink-500/25 border border-pink-300/40 text-pink-100 text-xs font-extrabold">
+                        Halaman 1 dari 7 &bull; Panduan e-LKPD
+                    </span>
+                    <span class="text-xs font-semibold text-purple-200">Matematika SMA Kelas X</span>
+                </div>
+
+                <!-- Perkenalan Tutor NADIVA ANGEL -->
+                <div class="bg-gradient-to-r from-purple-950/80 via-fuchsia-950/75 to-pink-950/80 border border-pink-400/35 rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-center gap-4 shadow-xl">
+                    <div class="relative shrink-0">
+                        <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-purple-500 via-fuchsia-500 to-pink-400 flex items-center justify-center text-white font-extrabold text-2xl shadow-lg border-2 border-white/40">
+                            NA
+                        </div>
+                        <span class="emoji-sticker absolute -top-2 -right-2 text-xl">🌸</span>
+                    </div>
+                    <div class="text-center sm:text-left">
+                        <span class="inline-block px-3 py-0.5 rounded-full bg-pink-500/30 text-pink-200 text-[11px] font-extrabold uppercase tracking-wider">Perkenalan Tutor Pembimbing</span>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-1">Halo! Aku <span class="text-transparent bg-clip-text bg-gradient-to-r from-pink-300 to-purple-200">NADIVA ANGEL</span> ✨</h2>
+                        <p class="text-xs sm:text-sm text-purple-100/90 mt-1.5 leading-relaxed">
+                            Selamat datang di kelas Matematika! Aku <strong>NADIVA ANGEL</strong> yang akan menemanimu belajar materi <strong>Eksponen (Bilangan Berpangkat)</strong> secara interaktif, bertahap, dan menyenangkan melalui 7 halaman e-LKPD ini.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 3 Kartu Pastel Pengingat & Penyemangat Belajar Matematika di Kelas -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                    <div class="pastel-card-blue rounded-2xl p-4 text-center transition-transform hover:-translate-y-1">
+                        <h3 class="text-sm sm:text-base font-extrabold text-slate-900 mb-1.5">Fokus &amp; Teliti 💧</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Minum air putih secukupnya dan perhatikan bilangan pokok (<span class="font-math font-bold text-purple-700">a</span>) serta pangkatnya (<span class="font-math font-bold text-pink-600">n</span>) sebelum menyederhanakan.
+                        </p>
+                    </div>
+
+                    <div class="pastel-card-pink rounded-2xl p-4 text-center transition-transform hover:-translate-y-1">
+                        <h3 class="text-sm sm:text-base font-extrabold text-slate-900 mb-1.5">Napas Pelan 🌿</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Tarik napas pelan sejenak kalau bentuk pangkatnya terlihat bertumpuk. Urai sifat eksponen satu per satu dengan tenang.
+                        </p>
+                    </div>
+
+                    <div class="pastel-card-purple rounded-2xl p-4 text-center transition-transform hover:-translate-y-1">
+                        <h3 class="text-sm sm:text-base font-extrabold text-slate-900 mb-1.5">Kamu Hebat ⭐</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Tetap percaya diri di kelas dan jangan ragu mencoba. Setiap langkah hitungan yang rapi bikin kamu makin jago matematika!
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Identitas Siswa + Sinkronisasi Google Script -->
+                <div class="bg-purple-950/55 border border-pink-400/30 rounded-2xl p-5 space-y-3.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="text-sm font-extrabold text-pink-300 uppercase tracking-wider flex items-center gap-2">
+                            <i data-lucide="id-card" class="w-4 h-4"></i>
+                            Identitas Peserta Didik
+                        </h3>
+                        <button type="button" id="btn-fetch-students" onclick="fetchStudentsFromScript()" class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-purple-600 to-pink-500 hover:opacity-95 text-white text-xs font-extrabold shadow-md transition flex items-center gap-1.5">
+                            <i data-lucide="cloud-download" class="w-3.5 h-3.5"></i>
+                            <span>Ambil Daftar Siswa (Server)</span>
+                        </button>
+                    </div>
+
+                    <!-- Dropdown Opsional jika data siswa berhasil diambil dari Google Apps Script -->
+                    <div id="fetched-student-wrapper" class="hidden">
+                        <label class="block text-xs font-bold text-pink-200 mb-1">Pilih Nama dari Data Google Sheets (Opsional):</label>
+                        <select id="fetched-student-select" onchange="applyFetchedStudent()" class="w-full px-3.5 py-2.5 rounded-xl bg-purple-900/80 border border-pink-300/40 text-white text-xs sm:text-sm focus:outline-none">
+                            <option value="">-- Pilih Siswa Terdaftar --</option>
+                        </select>
+                    </div>
+                    <p id="fetch-status-msg" class="text-xs text-purple-200/85 hidden"></p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-pink-200 mb-1">Nama Lengkap *</label>
+                            <input type="text" id="student-name" oninput="syncStudentIdentity()" placeholder="Ketik nama lengkap..." class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-pink-300/35 text-white placeholder-purple-300/50 text-xs sm:text-sm focus:outline-none focus:border-pink-400">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-pink-200 mb-1">Kelas *</label>
+                            <input type="text" id="student-class" oninput="syncStudentIdentity()" placeholder="Contoh: X-1" class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-pink-300/35 text-white placeholder-purple-300/50 text-xs sm:text-sm focus:outline-none focus:border-pink-400">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-pink-200 mb-1">Nomor Absen *</label>
+                            <input type="text" id="student-absen" oninput="syncStudentIdentity()" placeholder="Contoh: 09" class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-pink-300/35 text-white placeholder-purple-300/50 text-xs sm:text-sm focus:outline-none focus:border-pink-400">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Petunjuk Penggunaan 7 Halaman -->
+                <div>
+                    <h3 class="text-sm font-extrabold text-white uppercase tracking-wider mb-3">Alur Belajar e-LKPD Eksponen (7 Halaman):</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+                        <div class="p-3.5 rounded-2xl bg-white/5 border border-pink-300/15 flex items-start gap-3">
+                            <span class="w-7 h-7 rounded-xl bg-pink-500/30 text-pink-200 font-extrabold flex items-center justify-center shrink-0">1-2</span>
+                            <p class="text-purple-100">Kenalan dengan tutor <strong>NADIVA ANGEL</strong>, isi identitas pada <strong>Panduan e-LKPD</strong>, dan pahami <strong>Tujuan</strong> pembelajaran.</p>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-white/5 border border-pink-300/15 flex items-start gap-3">
+                            <span class="w-7 h-7 rounded-xl bg-purple-500/30 text-purple-200 font-extrabold flex items-center justify-center shrink-0">3-4</span>
+                            <p class="text-purple-100">Amati fenomena lipatan kertas/bakteri di <strong>Apersepsi</strong>, lalu uji grafik kurva pangkat pada <strong>Eksplorasi Konsep</strong>.</p>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-white/5 border border-pink-300/15 flex items-start gap-3">
+                            <span class="w-7 h-7 rounded-xl bg-fuchsia-500/30 text-fuchsia-200 font-extrabold flex items-center justify-center shrink-0">5</span>
+                            <p class="text-purple-100">Pelajari <strong>Masalah dan Penyelesaian Menggunakan Metode Eksponen</strong> melalui 4 kartu 3D interaktif.</p>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-white/5 border border-pink-300/15 flex items-start gap-3">
+                            <span class="w-7 h-7 rounded-xl bg-rose-500/30 text-rose-200 font-extrabold flex items-center justify-center shrink-0">6-7</span>
+                            <p class="text-purple-100">Kerjakan 10 soal <strong>Evaluasi</strong>, lengkapi <strong>Refleksi</strong>, kirim nilai ke server, atau cetak laporan PDF.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             HALAMAN 2: TUJUAN PEMBELAJARAN
+             ===================================================================== -->
+        <section id="page-2" class="lkpd-page hidden page-enter flex-1 flex flex-col justify-between">
+            <div class="glass-panel rounded-[2rem] p-6 sm:p-8 space-y-6">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="px-3.5 py-1 rounded-full bg-purple-500/25 border border-purple-300/40 text-purple-100 text-xs font-extrabold">
+                        Halaman 2 dari 7 &bull; Tujuan Pembelajaran
+                    </span>
+                    <span class="text-xs font-semibold text-pink-200">Elemen: Bilangan &amp; Aljabar</span>
+                </div>
+
+                <div class="flex items-center justify-between gap-3">
+                    <div>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-2">Tujuan Pembelajaran 🎯</h2>
+                        <p class="text-xs sm:text-sm text-purple-100/85 leading-relaxed">
+                            Setelah mengikuti pembelajaran interaktif bersama tutor <strong>NADIVA ANGEL</strong>, peserta didik kelas X diharapkan mampu:
+                        </p>
+                    </div>
+                    <span class="emoji-sticker text-4xl hidden sm:inline-block">🎯</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="glass-card-light rounded-2xl p-5 border-l-4 border-l-purple-600">
+                        <div class="flex items-center gap-2.5 mb-2">
+                            <span class="w-8 h-8 rounded-xl bg-purple-100 text-purple-700 font-extrabold flex items-center justify-center text-sm">01</span>
+                            <h3 class="font-extrabold text-slate-900 text-sm sm:text-base">Mengidentifikasi Sifat Eksponen</h3>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                            Menemukan dan membuktikan sifat-sifat bilangan berpangkat bulat positif, pangkat nol (<span class="font-math font-bold text-purple-700">a<sup>0</sup> = 1</span>), serta pangkat bulat negatif (<span class="font-math font-bold text-pink-600">a<sup>&minus;n</sup> = 1/a<sup>n</sup></span>).
+                        </p>
+                    </div>
+
+                    <div class="glass-card-light rounded-2xl p-5 border-l-4 border-l-pink-500">
+                        <div class="flex items-center gap-2.5 mb-2">
+                            <span class="w-8 h-8 rounded-xl bg-pink-100 text-pink-700 font-extrabold flex items-center justify-center text-sm">02</span>
+                            <h3 class="font-extrabold text-slate-900 text-sm sm:text-base">Menyederhanakan Bentuk Pangkat</h3>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                            Menerapkan sifat perkalian, pembagian, dan pemangkatan bilangan berpangkat untuk menyederhanakan ekspresi aljabar secara sistematis.
+                        </p>
+                    </div>
+
+                    <div class="glass-card-light rounded-2xl p-5 border-l-4 border-l-fuchsia-600">
+                        <div class="flex items-center gap-2.5 mb-2">
+                            <span class="w-8 h-8 rounded-xl bg-fuchsia-100 text-fuchsia-700 font-extrabold flex items-center justify-center text-sm">03</span>
+                            <h3 class="font-extrabold text-slate-900 text-sm sm:text-base">Menganalisis Grafik Fungsi Eksponen</h3>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                            Membedakan perilaku grafik pertumbuhan eksponensial (<span class="font-math font-bold text-fuchsia-700">a &gt; 1</span>) dan peluruhan eksponensial (<span class="font-math font-bold text-pink-600">0 &lt; a &lt; 1</span>).
+                        </p>
+                    </div>
+
+                    <div class="glass-card-light rounded-2xl p-5 border-l-4 border-l-rose-500">
+                        <div class="flex items-center gap-2.5 mb-2">
+                            <span class="w-8 h-8 rounded-xl bg-rose-100 text-rose-700 font-extrabold flex items-center justify-center text-sm">04</span>
+                            <h3 class="font-extrabold text-slate-900 text-sm sm:text-base">Memodelkan Masalah Kontekstual</h3>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                            Menyelesaikan persamaan eksponensial sederhana dan memodelkan masalah pembelahan sel, bunga majemuk, serta peluruhan zat.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-pink-500/20 border border-pink-300/35 flex items-center gap-3">
+                    <i data-lucide="sparkles" class="w-6 h-6 text-pink-300 shrink-0"></i>
+                    <p class="text-xs sm:text-sm text-pink-100">
+                        <strong>Definisi Dasar Eksponen:</strong> Untuk <span class="font-math text-white font-bold">a &isin; R</span> dan <span class="font-math text-white font-bold">n</span> bilangan bulat positif, <span class="font-math text-pink-200 font-bold">a<sup>n</sup> = a &times; a &times; a &times; ... &times; a</span> (sebanyak <span class="font-math">n</span> faktor).
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             HALAMAN 3: APERSEPSI
+             ===================================================================== -->
+        <section id="page-3" class="lkpd-page hidden page-enter flex-1 flex flex-col justify-between">
+            <div class="glass-panel rounded-[2rem] p-6 sm:p-8 space-y-6">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="px-3.5 py-1 rounded-full bg-fuchsia-500/25 border border-fuchsia-300/40 text-fuchsia-100 text-xs font-extrabold">
+                        Halaman 3 dari 7 &bull; Apersepsi
+                    </span>
+                    <span class="text-xs font-semibold text-pink-200">Fenomena Pertumbuhan Berlipat</span>
+                </div>
+
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-2">Apersepsi: Melipat Kertas &amp; Pembelahan Sel 🧬📄</h2>
+                    <p class="text-xs sm:text-sm text-purple-100/85 leading-relaxed">
+                        Pernahkah kamu melipat selembar kertas HVS secara berulang-ulang? Setiap kali dilipat menjadi dua bagian sama besar, banyaknya lapisan kertas bertambah secara eksponensial!
+                    </p>
+                </div>
+
+                <!-- Visual Table of Folding -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    <div class="glass-card-light rounded-2xl p-4 text-center">
+                        <span class="text-xs font-extrabold text-purple-600">Lipatan ke-1</span>
+                        <p class="font-math text-xl font-extrabold text-slate-900 my-1">2<sup>1</sup> = 2</p>
+                        <p class="text-[11px] text-slate-500">2 lapisan kertas</p>
+                    </div>
+                    <div class="glass-card-light rounded-2xl p-4 text-center">
+                        <span class="text-xs font-extrabold text-fuchsia-600">Lipatan ke-2</span>
+                        <p class="font-math text-xl font-extrabold text-slate-900 my-1">2<sup>2</sup> = 4</p>
+                        <p class="text-[11px] text-slate-500">4 lapisan kertas</p>
+                    </div>
+                    <div class="glass-card-light rounded-2xl p-4 text-center">
+                        <span class="text-xs font-extrabold text-pink-600">Lipatan ke-3</span>
+                        <p class="font-math text-xl font-extrabold text-slate-900 my-1">2<sup>3</sup> = 8</p>
+                        <p class="text-[11px] text-slate-500">8 lapisan kertas</p>
+                    </div>
+                    <div class="glass-card-light rounded-2xl p-4 text-center">
+                        <span class="text-xs font-extrabold text-rose-600">Lipatan ke-n</span>
+                        <p class="font-math text-xl font-extrabold text-pink-600 my-1">2<sup>n</sup></p>
+                        <p class="text-[11px] text-slate-500">2<sup>n</sup> lapisan kertas</p>
+                    </div>
+                </div>
+
+                <!-- Interactive Warm-Up Challenge -->
+                <div class="bg-purple-950/65 border border-pink-400/35 rounded-2xl p-5 space-y-3">
+                    <h3 class="text-sm font-extrabold text-pink-300 flex items-center gap-2">
+                        <i data-lucide="help-circle" class="w-4 h-4"></i>
+                        Tantangan Apersepsi dari Kak Nadiva Angel!
+                    </h3>
+                    <p class="text-xs sm:text-sm text-purple-100">
+                        Jika sebuah bakteri membelah diri menjadi <strong>2</strong> setiap 20 menit, mula-mula ada <strong>1 bakteri</strong>, berapakah jumlah bakteri setelah <strong>5 kali pembelahan</strong> (<span class="font-math text-pink-300 font-bold">2<sup>5</sup></span>)?
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
+                        <button type="button" onclick="checkApersepsi(false, 'Belum tepat ya! 10 diperoleh dari 2 × 5, padahal eksponen adalah perkalian berulang 2 × 2 × 2 × 2 × 2.')" class="p-3 rounded-xl bg-white/10 hover:bg-white/20 border border-pink-300/25 text-xs font-bold text-white transition">
+                            10 bakteri (2 &times; 5)
+                        </button>
+                        <button type="button" onclick="checkApersepsi(true, 'Keren sekali! 2⁵ = 2 × 2 × 2 × 2 × 2 = 32 bakteri. Itulah kekuatan pertumbuhan eksponensial! ✨')" class="p-3 rounded-xl bg-white/10 hover:bg-white/20 border border-pink-300/25 text-xs font-bold text-white transition">
+                            32 bakteri (2<sup>5</sup>)
+                        </button>
+                        <button type="button" onclick="checkApersepsi(false, 'Hampir! 64 adalah nilai dari 2⁶ (6 kali pembelahan), coba hitung untuk 5 kali pembelahan.')" class="p-3 rounded-xl bg-white/10 hover:bg-white/20 border border-pink-300/25 text-xs font-bold text-white transition">
+                            64 bakteri (2<sup>6</sup>)
+                        </button>
+                    </div>
+                    <p id="apersepsi-feedback" class="text-xs font-semibold min-h-[18px]"></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             HALAMAN 4: EKSPLORASI KONSEP (SIMULATOR KURVA EKSPONENSIAL)
+             ===================================================================== -->
+        <section id="page-4" class="lkpd-page hidden page-enter flex-1 flex flex-col justify-between">
+            <div class="glass-panel rounded-[2rem] p-6 sm:p-8 space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="px-3.5 py-1 rounded-full bg-pink-500/25 border border-pink-300/40 text-pink-100 text-xs font-extrabold">
+                        Halaman 4 dari 7 &bull; Eksplorasi Konsep
+                    </span>
+                    <span class="text-xs font-semibold text-purple-200">Laboratorium Grafik f(x) = k &middot; a<sup>x</sup></span>
+                </div>
+
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-1">Eksplorasi Grafik Fungsi Eksponensial 📈</h2>
+                    <p class="text-xs sm:text-sm text-purple-100/85">
+                        Atur nilai konstanta awal (<span class="font-math font-bold text-pink-300">k</span>) dan bilangan pokok (<span class="font-math font-bold text-purple-300">a</span>) untuk mengamati bentuk kurva <strong>pertumbuhan</strong> maupun <strong>peluruhan</strong> eksponensial.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+                    <!-- Controls -->
+                    <div class="lg:col-span-5 space-y-3.5">
+                        <div class="bg-purple-950/65 border border-pink-400/30 rounded-2xl p-4 space-y-3">
+                            <div>
+                                <div class="flex justify-between text-xs font-bold mb-1">
+                                    <span class="text-pink-200">Nilai Awal (k):</span>
+                                    <span id="exp-k-val" class="font-math text-white">1</span>
+                                </div>
+                                <input type="range" id="exp-k" min="0.5" max="4" step="0.5" value="1" oninput="drawExpGraph()" class="w-full accent-pink-500 cursor-pointer">
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-xs font-bold mb-1">
+                                    <span class="text-purple-200">Bilangan Pokok / Basis (a):</span>
+                                    <span id="exp-a-val" class="font-math text-white">2</span>
+                                </div>
+                                <input type="range" id="exp-a" min="0.25" max="3" step="0.25" value="2" oninput="drawExpGraph()" class="w-full accent-purple-400 cursor-pointer">
+                            </div>
+                        </div>
+
+                        <!-- Preset Mode Buttons -->
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" onclick="setExpPreset(1, 2)" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold text-pink-200 border border-pink-300/25 transition">
+                                Pertumbuhan (a = 2)
+                            </button>
+                            <button type="button" onclick="setExpPreset(4, 0.5)" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold text-purple-200 border border-purple-300/25 transition">
+                                Peluruhan (a = 0.5)
+                            </button>
+                            <button type="button" onclick="setExpPreset(2, 1)" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold text-fuchsia-200 border border-fuchsia-300/25 transition">
+                                Konstan (a = 1)
+                            </button>
+                        </div>
+
+                        <!-- Live Equation & Behavior -->
+                        <div class="p-4 rounded-2xl bg-white text-slate-900 shadow-md space-y-1.5">
+                            <p class="text-[11px] font-extrabold uppercase text-purple-700">Fungsi Eksponen Aktif:</p>
+                            <p id="exp-formula-display" class="font-math text-base sm:text-lg font-extrabold text-pink-600">f(x) = 1 &middot; 2<sup>x</sup></p>
+                            <p id="exp-behavior-desc" class="text-xs text-slate-600">Karena basis a &gt; 1, grafik monoton naik (Pertumbuhan Eksponensial) dan memotong sumbu Y di (0, 1).</p>
+                        </div>
+
+                        <!-- Mini Table of Values -->
+                        <div class="overflow-x-auto rounded-xl border border-pink-300/30 bg-purple-950/60 p-2.5">
+                            <table class="w-full text-center font-math text-xs">
+                                <thead>
+                                    <tr class="text-pink-300 border-b border-white/10">
+                                        <th class="py-1">x</th>
+                                        <th>&minus;2</th>
+                                        <th>&minus;1</th>
+                                        <th>0</th>
+                                        <th>1</th>
+                                        <th>2</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr id="exp-table-row" class="text-white font-bold">
+                                        <td class="py-1 text-purple-300">f(x)</td>
+                                        <td>0.25</td>
+                                        <td>0.5</td>
+                                        <td>1</td>
+                                        <td>2</td>
+                                        <td>4</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Canvas -->
+                    <div class="lg:col-span-7 flex flex-col items-center">
+                        <div class="w-full max-w-[420px] aspect-square bg-white rounded-3xl p-3 shadow-xl border-2 border-pink-300">
+                            <canvas id="exp-canvas" width="400" height="400" class="w-full h-full rounded-2xl"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- =========================================================
+                     BAGIAN KHUSUS: 8 SIFAT EKSPONEN (KARTU FLIP 3D INTERAKTIF)
+                     ========================================================= -->
+                <div class="pt-5 border-t border-pink-300/20 space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="px-3 py-0.5 rounded-full bg-fuchsia-500/30 border border-fuchsia-300/40 text-fuchsia-100 text-[11px] font-extrabold uppercase tracking-wider">Kartu Flip 3D Interaktif</span>
+                                <span class="text-xs text-pink-200 font-semibold">Klik kartu untuk melihat contoh</span>
+                            </div>
+                            <h3 class="text-xl sm:text-2xl font-extrabold text-white mt-1">8 Sifat Eksponen (Bilangan Berpangkat) ✨</h3>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button type="button" onclick="flipAllSifatCards(true)" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-purple-600 to-pink-500 hover:opacity-95 text-white text-xs font-extrabold shadow-md transition">
+                                Balik Semua Kartu ↻
+                            </button>
+                            <button type="button" onclick="flipAllSifatCards(false)" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-pink-300/30 text-white text-xs font-bold transition">
+                                Reset Semua Kartu ↺
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Grid 8 Kartu Flip 3D Sifat Eksponen -->
+                    <div id="sifat-eksponen-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <!-- Sifat 1 -->
+                        <div class="h-[245px] perspective-container cursor-pointer" onclick="this.querySelector('.card-inner').classList.toggle('is-flipped')">
+                            <div class="card-inner sifat-card-inner">
+                                <div class="card-face glass-card-light p-4 flex flex-col justify-between text-center">
+                                    <div class="flex items-center justify-between">
+                                        <span class="px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-800 text-[11px] font-extrabold">Sifat 1</span>
+                                        <span class="text-[11px] font-bold text-slate-400">Balik ↻</span>
+                                    </div>
+                                    <div class="my-auto space-y-1.5">
+                                        <p class="text-xs font-extrabold text-purple-700">Perkalian Bilangan Berpangkat</p>
+                                        <p class="font-math text-lg font-extrabold text-slate-900">a<sup>m</sup> &times; a<sup>n</sup> = a<sup>m+n</sup></p>
+                                        <p class="text-[11px] font-semibold text-pink-600">Syarat: a &ne; 0</p>
+                                    </div>
+                                    <span class="text-[11px] font-bold text-purple-600">Klik untuk contoh soal &rarr;</span>
+                                </div>
+                                <div class="card-face card-back bg-gradient-to-br from-purple-950 via-indigo-950 to-fuchsia-950 text-white p-4 border border-pink-400/40 flex flex-col justify-between">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-[11px] font-extrabold text-pink-300">Sifat 1 &bull; Penjelasan</span>
+                                        <span class="text-[11px] text-purple-200">↺</span>
+                                    </div>
+                                    <p class="text-[11px] text-purple-100 leading-snug">Basis sama dikalikan, maka pangkatnya <strong>dijumlahkan</strong>.</p>
+                                    <div class="p-2.5 rounded-xl bg-white/10 border border-pink-300/25 font-math text-[11px] space-y-1">
+                                        <p class="text-pink-200 font-bold">Contoh: 2<sup>3</sup> &times; 2<sup>4</sup></p>
+                                        <p>= 2<sup>3+4</sup> = 2<sup>7</sup> = <b>128</b></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sifat 2 -->
+                        <div class="h-[245px] perspective-container cursor-pointer" onclick="this.querySelector('.card-inner').classList.toggle('is-flipped')">
+                            <div class="card-inner sifat-card-inner">
+                                <div class="card-face glass-card-light p-4 flex flex-col justify-between text-center">
+                                    <div class="flex items-center justify-between">
+                                        <span class="px-2.5 py-0.5 rounded-full bg-pink-100 text-pink-800 text-[11px] font-extrabold">Sifat 2</span>
+                                        <span class="text-[11px] font-bold text-slate-400">Balik ↻</span>
+                                    </div>
+                                    <div class="my-auto space-y-1.5">
+                                        <p class="text-xs font-extrabold text-pink-700">Pembagian Bilangan Berpangkat</p>
+                                        <p class="font-math text-lg font-extrabold text-slate-900">a<sup>m</sup> / a<sup>n</sup> = a<sup>m&minus;n</sup></p>
+                                        <p class="text-[11px] font-semibold text-purple-600">Syarat: a &ne; 0</p>
+                                    </div>
+                                    <span class="text-[11px] font-bold text-pink-600">Klik untuk contoh soal &rarr;</span>
+                                </div>
+                                <div class="card-face card-back bg-gradient-to-br from-pink-950 via-rose-950 to-purple-950 text-white p-4 border border-pink-400/40 flex flex-col justify-between">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-[11px] font-extrabold text-pink-300">Sifat 2 &bull; Penjelasan</span>
+                                        <span class="text-[11px] text-purple-200">↺</span>
+                                    </div>
+                                    <p class="text-[11px] text-pink-100 leading-snug">Basis sama dibagi, maka pangkatnya <strong>dikurangkan</strong>.</p>
+                                    <div class="p-2.5 rounded-xl bg-white/10 border border-pink-300/25 font-math text-[11px] space-y-1">
+                                        <p class="text-pink-200 font-bold">Contoh: 3<sup>5</sup> / 3<sup>2</sup></p>
+                                        <p>= 3<sup>5&minus;2</sup> = 3<sup>3</sup> = <b>27</b></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sifat 3 -->
+                        <div class="h-[245px] perspective-container cursor-pointer" onclick="this.querySelector('.card-inner').classList.toggle('is-flipped')">
+                            <div class="card-inner sifat-card-inner">
+                                <div class="card-face glass-card-light p-4 flex flex-col justify-between text-center">
+                                    <div class="flex items-center justify-between">
+                                        <span class="px-2.5 py-0.5 rounded-full bg-fuchsia-100 text-fuchsia-800 text-[11px] font-extrabold">Sifat 3</span>
+                                        <span class="text-[11px] font-bold text-slate-400">Balik ↻</span>
+                                    </div>
+                                    <div class="my-auto space-y-1.5">
+                                        <p class="text-xs font-extrabold text-fuchsia-700">Perpangkatan Bilangan Berpangkat</p>
+                                        <p class="font-math text-lg font-extrabold text-slate-900">(a<sup>m</sup>)<sup>n</sup> = a<sup>m&times;n</sup></p>
+                                        <p class="text-[11px] font-semibold text-pink-600">Pangkat dipangkatkan</p>
+                                    </div>
+                                    <span class="text-[11px] font-bold text-fuchsia-600">Klik untuk contoh soal &rarr;</span>
+                                </div>
+                                <div class="card-face card-back bg-gradient-to-br from-fuchsia-950 via-purple-950 to-indigo-950 text-white p-4 border border-fuchsia-400/40 flex flex-col justify-between">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-[11px] font-extrabold text-fuchsia-300">Sifat 3 &bull; Penjelasan</span>
+                                        <span class="text-[11px] text-purple-200">↺</span>
+                                    </div>
+                                    <p class="text-[11px] text-purple-100 leading-snug">Bilangan berpangkat dipangkatkan lagi, pangkatnya <strong>dikalikan</strong>.</p>
+                                    <div class="p-2.5 rounded-xl bg-white/10 border border-fuchsia-300/25 font-math text-[11px] space-y-1">
+                                        <p class="text-fuchsia-200 font-bold">Contoh: (2<sup>3</sup>)<sup>2</sup></p>
+                                        <p>= 2<sup>3&times;2</sup> = 2<sup>6</sup> = <b>64</b></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sifat 4 -->
+                        <div class="h-[245px] perspective-container cursor-pointer" onclick="this.querySelector('.card-inner').classList.toggle('is-flipped')">
+                            <div class="card-inner sifat-card-inner">
+                                <div class="card-face glass-card-light p-4 flex flex-col justify-between text-center">
+                                    <div class="flex items-center justify-between">
+                                        <span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 text-[11px] font-extrabold">Sifat 4</span>
+                                        <span class="text-[11px] font-bold text-slate-400">Balik ↻</span>
+                                    </div>
+                                    <div class="my-auto space-y-1.5">
+                                        <p class="text-xs font-extrabold text-rose-700">Perpangkatan Perkalian Dua Bilangan</p>
+                                        <p class="font-math text-base sm:text-lg font-extrabold text-slate-900">(a &times; b)<sup>m</sup> = a<sup>m</sup> &times; b<sup>m</sup></p>
+                                        <p class="text-[11px] font-semibold text-purple-600">Distributif terhadap kali</p>
+                                    </div>
+                                    <span class="text-[11px] font-bold text-rose-600">Klik untuk contoh soal &rarr;</span>
+                                </div>
+                                <div class="card-face card-back bg-gradient-to-br from-rose-950 via-pink-950 to-purple-950 text-white p-4 border border-rose-400/40 flex flex-col justify-between">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-[11px] font-extrabold text-rose-300">Sifat 4 &bull; Penjelasan</span>
+                                        <span class="text-[11px] text-purple-200">↺</span>
+                                    </div>
+                                    <p class="text-[11px] text-pink-100 leading-snug">Setiap faktor perkalian di dalam kurung dipangkatkan <strong>m</strong>.</p>
+                                    <div class="p-2.5 rounded-xl bg-white/10 border border-rose-300/25 font-math text-[11px] space-y-1">
+                                        <p class="text-rose-200 font-bold">Contoh: (2 &times; 3)<sup>3</sup></p>
+                                        <p>= 2<sup>3</sup> &times; 3<sup>3</sup> = 8 &times; 27 = <b>216</b></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sifat 5 -->
+                        <div class="h-[245px] perspective-container cursor-pointer" onclick="this.querySelector('.card-inner').classList.toggle('is-flipped')">
+                            <div class="card-inner sifat-card-inner">
+                                <div class="card-face glass-card-light p-4 flex flex-col justify-between text-center">
+                                    <div class="flex items-center justify-between">
+                                        <span class="px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-800 text-[11px] font-extrabold">Sifat 5</span>
+                                        <span class="text-[11px] font-bold text-slate-400">Balik ↻</span>
+                                    </div>
+                                    <div class="my-auto space-y-1.5">
+                                        <p class="text-xs font-extrabold text-purple-700">Perpangkatan dari Pecahan</p>
+                                        <p class="font-math text-lg font-extrabold text-slate-900">(a / b)<sup>m</sup> = a<sup>m</sup> / b<sup>m</sup></p>
+                                        <p class="text-[11px] font-semibold text-pink-600">Syarat: b &ne; 0</p>
+                                    </div>
+                                    <span class="text-[11px] font-bold text-purple-600">Klik untuk contoh soal &rarr;</span>
+                                </div>
+                                <div class="card-face card-back bg-gradient-to-br from-purple-950 via-indigo-950 to-pink-950 text-white p-4 border border-purple-400/40 flex flex-col justify-between">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-[11px] font-extrabold text-purple-300">Sifat 5 &bull; Penjelasan</span>
+                                        <span class="text-[11px] text-purple-200">↺</span>
+                                    </div>
+                                    <p class="text-[11px] text-purple-100 leading-snug">Pembilang dan penyebut masing-masing dipangkatkan <strong>m</strong>.</p>
+                                    <div class="p-2.5 rounded-xl bg-white/10 border border-purple-300/25 font-math text-[11px] space-y-1">
+                                        <p class="text-purple-200 font-bold">Contoh: (2 / 5)<sup>3</sup></p>
+                                        <p>= 2<sup>3</sup> / 5<sup>3</sup> = <b>8 / 125</b></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sifat 6 -->
+                        <div class="h-[245px] perspective-container cursor-pointer" onclick="this.querySelector('.card-inner').classList.toggle('is-flipped')">
+                            <div class="card-inner sifat-card-inner">
+                                <div class="card-face glass-card-light p-4 flex flex-col justify-between text-center">
+                                    <div class="flex items-center justify-between">
+                                        <span class="px-2.5 py-0.5 rounded-full bg-pink-100 text-pink-800 text-[11px] font-extrabold">Sifat 6</span>
+                                        <span class="text-[11px] font-bold text-slate-400">Balik ↻</span>
+                                    </div>
+                                    <div class="my-auto space-y-1.5">
+                                        <p class="text-xs font-extrabold text-pink-700">Bilangan Berpangkat Nol</p>
+                                        <p class="font-math text-xl font-extrabold text-slate-900">a<sup>0</sup> = 1</p>
+                                        <p class="text-[11px] font-semibold text-purple-600">Syarat: a &ne; 0</p>
+                                    </div>
+                                    <span class="text-[11px] font-bold text-pink-600">Klik untuk contoh soal &rarr;</span>
+                                </div>
+                                <div class="card-face card-back bg-gradient-to-br from-pink-950 via-fuchsia-950 to-purple-950 text-white p-4 border border-pink-400/40 flex flex-col justify-between">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-[11px] font-extrabold text-pink-300">Sifat 6 &bull; Penjelasan</span>
+                                        <span class="text-[11px] text-purple-200">↺</span>
+                                    </div>
+                                    <p class="text-[11px] text-pink-100 leading-snug">Semua bilangan tak nol berpangkat nol hasilnya selalu <strong>1</strong>.</p>
+                                    <div class="p-2.5 rounded-xl bg-white/10 border border-pink-300/25 font-math text-[11px] space-y-1">
+                                        <p class="text-pink-200 font-bold">Contoh: (5x<sup>2</sup>y)<sup>0</sup> + 7<sup>0</sup></p>
+                                        <p>= 1 + 1 = <b>2</b></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sifat 7 -->
+                        <div class="h-[245px] perspective-container cursor-pointer" onclick="this.querySelector('.card-inner').classList.toggle('is-flipped')">
+                            <div class="card-inner sifat-card-inner">
+                                <div class="card-face glass-card-light p-4 flex flex-col justify-between text-center">
+                                    <div class="flex items-center justify-between">
+                                        <span class="px-2.5 py-0.5 rounded-full bg-fuchsia-100 text-fuchsia-800 text-[11px] font-extrabold">Sifat 7</span>
+                                        <span class="text-[11px] font-bold text-slate-400">Balik ↻</span>
+                                    </div>
+                                    <div class="my-auto space-y-1.5">
+                                        <p class="text-xs font-extrabold text-fuchsia-700">Pangkat Bulat Negatif</p>
+                                        <p class="font-math text-lg font-extrabold text-slate-900">a<sup>&minus;n</sup> = 1 / a<sup>n</sup></p>
+                                        <p class="text-[11px] font-semibold text-pink-600">Syarat: a &ne; 0</p>
+                                    </div>
+                                    <span class="text-[11px] font-bold text-fuchsia-600">Klik untuk contoh soal &rarr;</span>
+                                </div>
+                                <div class="card-face card-back bg-gradient-to-br from-fuchsia-950 via-purple-950 to-pink-950 text-white p-4 border border-fuchsia-400/40 flex flex-col justify-between">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-[11px] font-extrabold text-fuchsia-300">Sifat 7 &bull; Penjelasan</span>
+                                        <span class="text-[11px] text-purple-200">↺</span>
+                                    </div>
+                                    <p class="text-[11px] text-purple-100 leading-snug">Pangkat negatif diubah menjadi pecahan dengan pangkat positif di penyebut.</p>
+                                    <div class="p-2.5 rounded-xl bg-white/10 border border-fuchsia-300/25 font-math text-[11px] space-y-1">
+                                        <p class="text-fuchsia-200 font-bold">Contoh: 4<sup>&minus;2</sup></p>
+                                        <p>= 1 / 4<sup>2</sup> = <b>1 / 16</b></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sifat 8 -->
+                        <div class="h-[245px] perspective-container cursor-pointer" onclick="this.querySelector('.card-inner').classList.toggle('is-flipped')">
+                            <div class="card-inner sifat-card-inner">
+                                <div class="card-face glass-card-light p-4 flex flex-col justify-between text-center">
+                                    <div class="flex items-center justify-between">
+                                        <span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 text-[11px] font-extrabold">Sifat 8</span>
+                                        <span class="text-[11px] font-bold text-slate-400">Balik ↻</span>
+                                    </div>
+                                    <div class="my-auto space-y-1.5">
+                                        <p class="text-xs font-extrabold text-rose-700">Pangkat Pecahan / Bentuk Akar</p>
+                                        <p class="font-math text-lg font-extrabold text-slate-900">a<sup>m/n</sup> = <sup>n</sup>&radic;(a<sup>m</sup>)</p>
+                                        <p class="text-[11px] font-semibold text-purple-600">Syarat: a &gt; 0, n &ge; 2</p>
+                                    </div>
+                                    <span class="text-[11px] font-bold text-rose-600">Klik untuk contoh soal &rarr;</span>
+                                </div>
+                                <div class="card-face card-back bg-gradient-to-br from-rose-950 via-purple-950 to-indigo-950 text-white p-4 border border-rose-400/40 flex flex-col justify-between">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-[11px] font-extrabold text-rose-300">Sifat 8 &bull; Penjelasan</span>
+                                        <span class="text-[11px] text-purple-200">↺</span>
+                                    </div>
+                                    <p class="text-[11px] text-pink-100 leading-snug">Penyebut <strong>n</strong> menjadi indeks akar, pembilang <strong>m</strong> menjadi pangkat.</p>
+                                    <div class="p-2.5 rounded-xl bg-white/10 border border-rose-300/25 font-math text-[11px] space-y-1">
+                                        <p class="text-rose-200 font-bold">Contoh: 8<sup>2/3</sup> = <sup>3</sup>&radic;(8<sup>2</sup>)</p>
+                                        <p>= (<sup>3</sup>&radic;8)<sup>2</sup> = 2<sup>2</sup> = <b>4</b></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             HALAMAN 5: MASALAH DAN PENYELESAIAN MENGGUNAKAN METODE EKSPONEN
+             ===================================================================== -->
+        <section id="page-5" class="lkpd-page hidden page-enter flex-1 flex flex-col justify-between">
+            <div class="glass-panel rounded-[2rem] p-6 sm:p-8 space-y-6">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="px-3.5 py-1 rounded-full bg-purple-500/25 border border-purple-300/40 text-purple-100 text-xs font-extrabold">
+                        Halaman 5 dari 7 &bull; Masalah &amp; Metode Penyelesaian Eksponen
+                    </span>
+                    <span class="text-xs font-semibold text-pink-200">Klik Kartu 3D untuk Melihat Langkah</span>
+                </div>
+
+                <!-- Studi Kasus Kontekstual Utama -->
+                <div class="bg-gradient-to-r from-purple-950/80 to-pink-950/80 border border-pink-400/35 rounded-2xl p-5">
+                    <p class="text-xs font-extrabold uppercase tracking-wider text-pink-300 mb-1">Studi Kasus Masalah Nyata:</p>
+                    <p class="text-sm sm:text-base font-bold text-white leading-relaxed">
+                        Kultur jaringan laboratorium awalnya memiliki <strong>500 sel</strong>. Setiap 1 jam, jumlah sel berkembang biak menjadi <strong>2 kali lipat</strong>. Berapa banyak sel setelah <strong>4 jam</strong>, dan pada jam ke berapa jumlah sel mencapai <strong>16.000 sel</strong>?
+                    </p>
+                    <div class="mt-3 flex flex-wrap gap-2 font-math text-xs font-bold">
+                        <span class="px-3 py-1 rounded-lg bg-purple-500/30 text-purple-100 border border-purple-300/35">Model: N(t) = 500 &middot; 2<sup>t</sup></span>
+                        <span class="px-3 py-1 rounded-lg bg-pink-500/30 text-pink-100 border border-pink-300/35">Persamaan: 500 &middot; 2<sup>t</sup> = 16.000</span>
+                    </div>
+                </div>
+
+                <!-- 4 Kartu Metode & Sifat Eksponen dengan 3D Flip -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Metode 1: Sifat Perkalian & Pembagian Pangkat -->
+                    <div class="h-[260px] perspective-container cursor-pointer" onclick="this.querySelector('.card-inner').classList.toggle('is-flipped')">
+                        <div class="card-inner">
+                            <div class="card-face glass-card-light p-5 flex flex-col justify-between">
+                                <div class="flex items-center justify-between">
+                                    <span class="px-3 py-1 rounded-full bg-purple-100 text-purple-800 text-xs font-extrabold">Metode 1: Sifat Kali &amp; Bagi</span>
+                                    <span class="text-xs font-bold text-slate-400">Klik Balik ↻</span>
+                                </div>
+                                <div class="my-auto">
+                                    <h3 class="text-lg font-extrabold text-slate-900 mb-1">a<sup>m</sup> &middot; a<sup>n</sup> = a<sup>m+n</sup></h3>
+                                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                                        Jika bilangan pokok sama, perkalian pangkat menjumlahkan eksponennya, sedangkan pembagian (<span class="font-math font-bold">a<sup>m</sup> / a<sup>n</sup></span>) mengurangkan eksponennya (<span class="font-math font-bold">a<sup>m&minus;n</sup></span>).
+                                    </p>
+                                </div>
+                                <p class="text-xs font-bold text-purple-700">Klik kartu untuk melihat contoh penyelesaian &rarr;</p>
+                            </div>
+                            <div class="card-face card-back bg-gradient-to-br from-purple-950 to-indigo-950 text-white p-5 border border-purple-400/40 flex flex-col justify-between">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs font-extrabold text-purple-300">Penerapan Sifat Kali &amp; Bagi</span>
+                                    <span class="text-xs text-pink-200">Kembali ↺</span>
+                                </div>
+                                <div class="text-xs space-y-1.5 font-math leading-relaxed">
+                                    <p>Contoh: Sederhanakan (2<sup>5</sup> &middot; 2<sup>3</sup>) / 2<sup>4</sup></p>
+                                    <p>1. Pembilang: 2<sup>5+3</sup> = 2<sup>8</sup></p>
+                                    <p>2. Pembagian: 2<sup>8</sup> / 2<sup>4</sup> = 2<sup>8&minus;4</sup> = <b>2<sup>4</sup> = 16</b></p>
+                                </div>
+                                <span class="text-[11px] text-pink-300 font-bold">Basis sama &rArr; Pangkat dijumlah/dikurang</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Metode 2: Sifat Pangkat dari Pangkat & Pangkat Negatif -->
+                    <div class="h-[260px] perspective-container cursor-pointer" onclick="this.querySelector('.card-inner').classList.toggle('is-flipped')">
+                        <div class="card-inner">
+                            <div class="card-face glass-card-light p-5 flex flex-col justify-between">
+                                <div class="flex items-center justify-between">
+                                    <span class="px-3 py-1 rounded-full bg-pink-100 text-pink-800 text-xs font-extrabold">Metode 2: Pangkat Berpangkat</span>
+                                    <span class="text-xs font-bold text-slate-400">Klik Balik ↻</span>
+                                </div>
+                                <div class="my-auto">
+                                    <h3 class="text-lg font-extrabold text-slate-900 mb-1">(a<sup>m</sup>)<sup>n</sup> = a<sup>m&middot;n</sup></h3>
+                                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                                        Bilangan berpangkat yang dipangkatkan lagi maka pangkatnya dikalikan. Pangkat negatif diubah menjadi pecahan positif: <span class="font-math font-bold">a<sup>&minus;n</sup> = 1/a<sup>n</sup></span>.
+                                    </p>
+                                </div>
+                                <p class="text-xs font-bold text-pink-700">Klik kartu untuk melihat contoh penyelesaian &rarr;</p>
+                            </div>
+                            <div class="card-face card-back bg-gradient-to-br from-pink-950 to-rose-950 text-white p-5 border border-pink-400/40 flex flex-col justify-between">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs font-extrabold text-pink-300">Penerapan Pangkat Berpangkat</span>
+                                    <span class="text-xs text-purple-200">Kembali ↺</span>
+                                </div>
+                                <div class="text-xs space-y-1.5 font-math leading-relaxed">
+                                    <p>Contoh: Hitung nilai (3<sup>2</sup>)<sup>&minus;1</sup> &middot; 3<sup>4</sup></p>
+                                    <p>1. (3<sup>2</sup>)<sup>&minus;1</sup> = 3<sup>2&times;(&minus;1)</sup> = 3<sup>&minus;2</sup></p>
+                                    <p>2. 3<sup>&minus;2</sup> &middot; 3<sup>4</sup> = 3<sup>&minus;2+4</sup> = <b>3<sup>2</sup> = 9</b></p>
+                                </div>
+                                <span class="text-[11px] text-pink-300 font-bold">Ingat: a<sup>0</sup> = 1 (untuk a &ne; 0)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Metode 3: Persamaan Eksponensial Berbasis Sama -->
+                    <div class="h-[260px] perspective-container cursor-pointer" onclick="this.querySelector('.card-inner').classList.toggle('is-flipped')">
+                        <div class="card-inner">
+                            <div class="card-face glass-card-light p-5 flex flex-col justify-between">
+                                <div class="flex items-center justify-between">
+                                    <span class="px-3 py-1 rounded-full bg-fuchsia-100 text-fuchsia-800 text-xs font-extrabold">Metode 3: Persamaan Eksponen</span>
+                                    <span class="text-xs font-bold text-slate-400">Klik Balik ↻</span>
+                                </div>
+                                <div class="my-auto">
+                                    <h3 class="text-lg font-extrabold text-slate-900 mb-1">a<sup>f(x)</sup> = a<sup>g(x)</sup> &rArr; f(x) = g(x)</h3>
+                                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                                        Menyamakan bilangan pokok ruas kiri dan kanan, lalu menyamakan kedua pangkatnya untuk menemukan nilai variabel.
+                                    </p>
+                                </div>
+                                <p class="text-xs font-bold text-fuchsia-700">Klik kartu untuk melihat solusi studi kasus &rarr;</p>
+                            </div>
+                            <div class="card-face card-back bg-gradient-to-br from-fuchsia-950 to-purple-950 text-white p-5 border border-fuchsia-400/40 flex flex-col justify-between">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs font-extrabold text-fuchsia-300">Solusi Jam ke-t Studi Kasus</span>
+                                    <span class="text-xs text-pink-200">Kembali ↺</span>
+                                </div>
+                                <div class="text-xs space-y-1.5 font-math leading-relaxed">
+                                    <p>1. 500 &middot; 2<sup>t</sup> = 16.000 &rArr; 2<sup>t</sup> = 16.000 / 500</p>
+                                    <p>2. 2<sup>t</sup> = 32 &rArr; 2<sup>t</sup> = 2<sup>5</sup></p>
+                                    <p>3. Karena basis sama: <b>t = 5 jam</b>.</p>
+                                </div>
+                                <span class="text-[11px] text-pink-300 font-bold">Mencapai 16.000 sel pada jam ke-5!</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Metode 4: Pemodelan Pertumbuhan & Peluruhan -->
+                    <div class="h-[260px] perspective-container cursor-pointer" onclick="this.querySelector('.card-inner').classList.toggle('is-flipped')">
+                        <div class="card-inner">
+                            <div class="card-face glass-card-light p-5 flex flex-col justify-between">
+                                <div class="flex items-center justify-between">
+                                    <span class="px-3 py-1 rounded-full bg-rose-100 text-rose-800 text-xs font-extrabold">Metode 4: Model Pertumbuhan</span>
+                                    <span class="text-xs font-bold text-slate-400">Klik Balik ↻</span>
+                                </div>
+                                <div class="my-auto">
+                                    <h3 class="text-lg font-extrabold text-slate-900 mb-1">N(t) = N<sub>0</sub> &middot; r<sup>t</sup></h3>
+                                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                                        Menentukan jumlah akhir setelah <span class="font-math font-bold">t</span> periode dengan mengalikan nilai awal <span class="font-math font-bold">N<sub>0</sub></span> dan rasio pertumbuhan <span class="font-math font-bold">r<sup>t</sup></span>.
+                                    </p>
+                                </div>
+                                <p class="text-xs font-bold text-rose-700">Klik kartu untuk melihat solusi t = 4 jam &rarr;</p>
+                            </div>
+                            <div class="card-face card-back bg-gradient-to-br from-rose-950 to-purple-950 text-white p-5 border border-rose-400/40 flex flex-col justify-between">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs font-extrabold text-rose-300">Solusi t = 4 Jam Studi Kasus</span>
+                                    <span class="text-xs text-pink-200">Kembali ↺</span>
+                                </div>
+                                <div class="text-xs space-y-1.5 font-math leading-relaxed">
+                                    <p>1. Diketahui N<sub>0</sub> = 500, r = 2, t = 4.</p>
+                                    <p>2. N(4) = 500 &middot; 2<sup>4</sup> = 500 &middot; 16</p>
+                                    <p>3. N(4) = <b>8.000 sel</b> setelah 4 jam.</p>
+                                </div>
+                                <span class="text-[11px] text-pink-300 font-bold">Pertumbuhan eksponensial sangat cepat!</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             HALAMAN 6: EVALUASI (10 SOAL EKSPONEN + PEMBAHASAN)
+             ===================================================================== -->
+        <section id="page-6" class="lkpd-page hidden page-enter flex-1 flex flex-col justify-between">
+            <div class="glass-panel rounded-[2rem] p-6 sm:p-8 space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="px-3.5 py-1 rounded-full bg-pink-500/25 border border-pink-300/40 text-pink-100 text-xs font-extrabold">
+                        Halaman 6 dari 7 &bull; Evaluasi Pemahaman Eksponen
+                    </span>
+                    <div class="flex items-center gap-2">
+                        <span id="eval-counter" class="text-xs font-bold px-3 py-1 rounded-full bg-white/15 text-white">Soal 1 / 10</span>
+                        <span id="eval-score-badge" class="text-xs font-extrabold px-3 py-1 rounded-full bg-gradient-to-r from-purple-600 to-pink-500 text-white">Skor: 0</span>
+                    </div>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="w-full bg-white/15 h-2 rounded-full overflow-hidden">
+                    <div id="eval-progress" class="h-full bg-gradient-to-r from-purple-400 to-pink-400 transition-all duration-300" style="width: 10%"></div>
+                </div>
+
+                <!-- Active Quiz View -->
+                <div id="eval-active-box" class="space-y-4">
+                    <div class="glass-card-light rounded-2xl p-5 sm:p-6 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span id="eval-method-tag" class="text-xs font-extrabold px-3 py-1 rounded-full bg-purple-100 text-purple-800">Sifat Eksponen</span>
+                            <span id="eval-level-tag" class="text-xs font-bold text-pink-700">Level: Dasar</span>
+                        </div>
+                        <p id="eval-question-text" class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed"></p>
+                        <div id="eval-options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+                    </div>
+
+                    <!-- Pembahasan Box -->
+                    <div id="eval-explanation-box" class="hidden glass-card-light rounded-2xl p-4 sm:p-5 border-l-4 border-l-pink-500">
+                        <p id="eval-feedback-title" class="text-xs sm:text-sm font-extrabold mb-1"></p>
+                        <div id="eval-steps-text" class="text-xs sm:text-sm text-slate-700 space-y-1"></div>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-3">
+                        <button type="button" onclick="resetEvaluasi()" class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-bold text-white transition">
+                            Ulangi Evaluasi
+                        </button>
+                        <button type="button" id="btn-eval-next" onclick="nextEvalQuestion()" disabled class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-pink-500 disabled:opacity-40 text-white font-extrabold text-xs sm:text-sm shadow-lg transition">
+                            Soal Berikutnya &rarr;
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Summary View -->
+                <div id="eval-summary-box" class="hidden glass-card-light rounded-2xl p-6 text-center space-y-4">
+                    <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-purple-600 to-pink-500 text-white flex items-center justify-center shadow-lg">
+                        <i data-lucide="award" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-2xl font-extrabold text-slate-900">Evaluasi Eksponen Selesai! 🎉</h3>
+                    <p id="eval-summary-msg" class="text-sm text-slate-600"></p>
+                    <div class="grid grid-cols-2 gap-3 max-w-sm mx-auto">
+                        <div class="p-3.5 rounded-2xl bg-purple-50 border border-purple-200">
+                            <p class="text-xs font-bold text-purple-700">Nilai Akhir</p>
+                            <p id="eval-final-score" class="text-2xl font-extrabold text-purple-950">0</p>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-pink-50 border border-pink-200">
+                            <p class="text-xs font-bold text-pink-700">Jawaban Benar</p>
+                            <p id="eval-final-correct" class="text-2xl font-extrabold text-pink-950">0 / 10</p>
+                        </div>
+                    </div>
+                    <div class="pt-2 flex flex-wrap justify-center gap-3">
+                        <button type="button" onclick="resetEvaluasi()" class="px-5 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold transition">
+                            Kerjakan Ulang
+                        </button>
+                        <button type="button" onclick="goToPage(7)" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-pink-500 text-white text-xs font-extrabold shadow-md transition">
+                            Lanjut ke Halaman 7: Refleksi &rarr;
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             HALAMAN 7: REFLEKSI, GOOGLE APPS SCRIPT & CETAK PDF
+             ===================================================================== -->
+        <section id="page-7" class="lkpd-page hidden page-enter flex-1 flex flex-col justify-between">
+            <div class="glass-panel rounded-[2rem] p-6 sm:p-8 space-y-6">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="px-3.5 py-1 rounded-full bg-purple-500/25 border border-purple-300/40 text-purple-100 text-xs font-extrabold">
+                        Halaman 7 dari 7 &bull; Refleksi &amp; Pengumpulan Hasil
+                    </span>
+                    <span class="text-xs font-semibold text-pink-200">Tutor: NADIVA ANGEL</span>
+                </div>
+
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-1">Refleksi Pembelajaran Eksponen 🌸</h2>
+                    <p class="text-xs sm:text-sm text-purple-100/85">
+                        Evaluasi pemahamanmu setelah belajar Eksponen bersama Kak <strong>NADIVA ANGEL</strong>, lalu kirimkan rekap hasil ke Google Sheets atau simpan laporan sebagai PDF.
+                    </p>
+                </div>
+
+                <!-- 3 Kartu Pastel Pengingat & Penyemangat Belajar Matematika di Kelas -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                    <div class="pastel-card-blue rounded-2xl p-4 text-center transition-transform hover:-translate-y-1">
+                        <h3 class="text-sm sm:text-base font-extrabold text-slate-900 mb-1.5">Fokus &amp; Teliti 💧</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Sebelum mengirim hasil, pastikan identitasmu lengkap dan cek kembali sifat pangkat yang kamu gunakan.
+                        </p>
+                    </div>
+
+                    <div class="pastel-card-pink rounded-2xl p-4 text-center transition-transform hover:-translate-y-1">
+                        <h3 class="text-sm sm:text-base font-extrabold text-slate-900 mb-1.5">Napas Pelan 🌿</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Tarik napas pelan sejenak setelah menuntaskan 10 soal evaluasi. Konsistensi berlatih membuatmu makin percaya diri.
+                        </p>
+                    </div>
+
+                    <div class="pastel-card-purple rounded-2xl p-4 text-center transition-transform hover:-translate-y-1">
+                        <h3 class="text-sm sm:text-base font-extrabold text-slate-900 mb-1.5">Kamu Hebat ⭐</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Terima kasih sudah semangat belajar matematika di kelas bersama Kak NADIVA ANGEL hari ini! 💜
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Pilihan Tingkat Pemahaman -->
+                <div>
+                    <p class="text-xs font-bold uppercase tracking-wider text-pink-300 mb-2">1. Bagaimana tingkat pemahamanmu terhadap materi Eksponen hari ini?</p>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                        <button type="button" onclick="selectRefleksiMood(this, 'Perlu Bimbingan Lanjut')" class="ref-mood-btn p-3 rounded-xl bg-white/10 hover:bg-white/20 border border-pink-300/25 text-xs font-bold text-white transition">
+                            🌱 Perlu Bimbingan
+                        </button>
+                        <button type="button" onclick="selectRefleksiMood(this, 'Cukup Memahami Konsep')" class="ref-mood-btn p-3 rounded-xl bg-white/10 hover:bg-white/20 border border-pink-300/25 text-xs font-bold text-white transition">
+                            💡 Cukup Paham
+                        </button>
+                        <button type="button" onclick="selectRefleksiMood(this, 'Sangat Paham Sifat Eksponen')" class="ref-mood-btn p-3 rounded-xl bg-white/10 hover:bg-white/20 border border-pink-300/25 text-xs font-bold text-white transition">
+                            🔥 Sangat Paham
+                        </button>
+                        <button type="button" onclick="selectRefleksiMood(this, 'Siap Soal Tantangan HOTS')" class="ref-mood-btn p-3 rounded-xl bg-white/10 hover:bg-white/20 border border-pink-300/25 text-xs font-bold text-white transition">
+                            🚀 Siap Tantangan
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Pertanyaan Refleksi -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-pink-200 mb-1.5">2. Sifat atau metode eksponen mana yang paling kamu sukai? Mengapa?</label>
+                        <textarea id="ref-favorite-method" rows="3" placeholder="Contoh: Sifat perkalian dan pembagian pangkat karena mudah..." class="w-full p-3 rounded-xl bg-white/10 border border-pink-300/35 text-white placeholder-purple-300/50 text-xs sm:text-sm focus:outline-none focus:border-pink-400"></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-pink-200 mb-1.5">3. Bagian materi mana yang masih terasa menantang?</label>
+                        <textarea id="ref-challenge-note" rows="3" placeholder="Tuliskan catatan atau pertanyaanmu untuk Kak NADIVA ANGEL..." class="w-full p-3 rounded-xl bg-white/10 border border-pink-300/35 text-white placeholder-purple-300/50 text-xs sm:text-sm focus:outline-none focus:border-pink-400"></textarea>
+                    </div>
+                </div>
+
+                <!-- Action Buttons: Send to Google Sheets & Print PDF -->
+                <div class="flex flex-col sm:flex-row items-center gap-3 pt-1">
+                    <button type="button" id="btn-send-sheets" onclick="submitToGoogleSheets()" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-gradient-to-r from-purple-600 via-fuchsia-500 to-pink-500 hover:opacity-95 text-white font-extrabold text-xs sm:text-sm shadow-lg transition flex items-center justify-center gap-2">
+                        <i data-lucide="send" class="w-4 h-4"></i>
+                        <span>Kirim Hasil ke Google Sheets</span>
+                    </button>
+                    <button type="button" onclick="printLkpdPdf()" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-white/15 hover:bg-white/25 border border-pink-300/45 text-white font-extrabold text-xs sm:text-sm transition flex items-center justify-center gap-2">
+                        <i data-lucide="printer" class="w-4 h-4 text-pink-300"></i>
+                        <span>Cetak / Simpan Laporan PDF</span>
+                    </button>
+                </div>
+                <p id="sheets-submit-status" class="text-xs font-semibold text-pink-200"></p>
+            </div>
+        </section>
+
+        <!-- BOTTOM PAGE STEPPER CONTROLS -->
+        <div class="mt-5 flex items-center justify-between gap-3">
+            <button type="button" id="btn-prev-page" onclick="changePage(-1)" class="px-5 py-3 rounded-2xl bg-white/10 hover:bg-white/20 disabled:opacity-35 border border-pink-300/20 text-white font-bold text-xs sm:text-sm transition">
+                &larr; Halaman Sebelumnya
+            </button>
+            <span id="bottom-page-indicator" class="text-xs font-extrabold text-pink-200">Halaman 1 / 7</span>
+            <button type="button" id="btn-next-page" onclick="changePage(1)" class="px-5 py-3 rounded-2xl bg-gradient-to-r from-purple-600 to-pink-500 hover:opacity-95 disabled:opacity-35 text-white font-extrabold text-xs sm:text-sm shadow-md transition">
+                Halaman Selanjutnya &rarr;
+            </button>
+        </div>
+    </div>
+
+    <footer class="no-print w-full max-w-5xl mx-auto px-4 py-4 text-center">
+        <p class="text-xs text-pink-200/80">e-LKPD Interaktif Eksponen Kelas X SMA &bull; Tutor: <span class="text-white font-extrabold">NADIVA ANGEL</span></p>
+    </footer>
+
+    <!-- PRINT PDF TEMPLATE -->
+    <div id="print-report-sheet">
+        <div style="border-bottom: 2px solid #9333ea; padding-bottom: 10px; margin-bottom: 14px; display: flex; justify-content: space-between;">
+            <div>
+                <h1 style="font-size: 18px; font-weight: 800; color: #581c87; margin: 0;">LAPORAN HASIL e-LKPD EKSPONEN KELAS X SMA</h1>
+                <p style="font-size: 12px; color: #db2777; font-weight: 700; margin: 3px 0 0 0;">Tutor: NADIVA ANGEL</p>
+            </div>
+            <div style="text-align: right; font-size: 11px; color: #475569;">
+                <p id="print-timestamp" style="margin: 0;"></p>
+            </div>
+        </div>
+        <table style="width: 100%; font-size: 12px; border-collapse: collapse; margin-bottom: 14px; background: #fdf2f8; border: 1px solid #fbcfe8;">
+            <tr>
+                <td style="padding: 6px 10px; font-weight: 700;">Nama Siswa:</td>
+                <td style="padding: 6px 10px;" id="print-student-name">-</td>
+                <td style="padding: 6px 10px; font-weight: 700;">Skor Evaluasi:</td>
+                <td style="padding: 6px 10px; font-weight: 800; color: #db2777;" id="print-eval-score">0</td>
+            </tr>
+            <tr>
+                <td style="padding: 6px 10px; font-weight: 700;">Kelas / Absen:</td>
+                <td style="padding: 6px 10px;" id="print-student-class">-</td>
+                <td style="padding: 6px 10px; font-weight: 700;">Refleksi Pemahaman:</td>
+                <td style="padding: 6px 10px;" id="print-ref-mood">-</td>
+            </tr>
+        </table>
+        <div style="font-size: 12px; margin-bottom: 14px; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px;">
+            <p style="margin: 0 0 4px 0;"><strong>Sifat / Metode Favorit:</strong> <span id="print-ref-method">-</span></p>
+            <p style="margin: 0;"><strong>Catatan Tantangan:</strong> <span id="print-ref-challenge">-</span></p>
+        </div>
+        <h2 style="font-size: 14px; font-weight: 800; color: #0f172a; margin-bottom: 8px;">Rekap Jawaban &amp; Pembahasan Evaluasi (10 Soal)</h2>
+        <div id="print-eval-list" style="font-size: 11.5px;"></div>
+    </div>
+
+    <script>
+        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx-_SLiPJa42gYGmadqh0l57-OzYOG9lbOLQoCPSyBiAylB-Yu4ODd3wpkE4QZHMO78dw/exec";
+
+        let currentPage = 1;
+        const totalPages = 7;
+        let selectedRefMood = "";
+        let fetchedStudentsList = [];
+
+        // 10 Soal Evaluasi Eksponen Kelas X
+        const evalQuestions = [
+            {
+                method: "Sifat Perkalian Pangkat",
+                level: "Dasar",
+                q: "Bentuk sederhana dari 2³ × 2⁴ adalah ...",
+                options: ["2⁷", "2¹²", "4⁷", "4¹²"],
+                correct: 0,
+                steps: [
+                    "1. Gunakan sifat perkalian bilangan berpangkat dengan basis sama: aᵐ · aⁿ = aᵐ⁺ⁿ.",
+                    "2. Maka 2³ × 2⁴ = 2³⁺⁴ = 2⁷."
+                ]
+            },
+            {
+                method: "Sifat Pembagian Pangkat",
+                level: "Dasar",
+                q: "Hasil dari 5⁶ / 5⁴ adalah ...",
+                options: ["5", "10", "25", "125"],
+                correct: 2,
+                steps: [
+                    "1. Gunakan sifat pembagian bilangan berpangkat: aᵐ / aⁿ = aᵐ⁻ⁿ.",
+                    "2. 5⁶ / 5⁴ = 5⁶⁻⁴ = 5² = 25."
+                ]
+            },
+            {
+                method: "Pangkat Nol & Negatif",
+                level: "Dasar",
+                q: "Nilai dari 3⁰ + 2⁻² adalah ...",
+                options: ["1/4", "3/4", "5/4", "7/4"],
+                correct: 2,
+                steps: [
+                    "1. Ingat bahwa a⁰ = 1 dan a⁻ⁿ = 1/aⁿ.",
+                    "2. 3⁰ + 2⁻² = 1 + 1/2² = 1 + 1/4 = 5/4."
+                ]
+            },
+            {
+                method: "Pangkat dari Pangkat",
+                level: "Menengah",
+                q: "Bentuk sederhana dari (a³b²)⁴ adalah ...",
+                options: ["a⁷b⁶", "a¹²b⁸", "a¹²b⁶", "a⁷b⁸"],
+                correct: 1,
+                steps: [
+                    "1. Gunakan sifat (aᵐ · bⁿ)ᵖ = aᵐ·ᵖ · bⁿ·ᵖ.",
+                    "2. (a³b²)⁴ = a³ˣ⁴ · b²ˣ⁴ = a¹²b⁸."
+                ]
+            },
+            {
+                method: "Penyederhanaan Aljabar",
+                level: "Menengah",
+                q: "Bentuk sederhana dari (8x⁵y²) / (2x²y⁴) adalah ...",
+                options: ["4x³y²", "4x³ / y²", "6x³ / y²", "4x⁷y⁶"],
+                correct: 1,
+                steps: [
+                    "1. Bagi koefisien: 8 / 2 = 4.",
+                    "2. Kurangkan pangkat variabel sama: x⁵⁻² = x³ dan y²⁻⁴ = y⁻² = 1/y². Hasilnya 4x³ / y²."
+                ]
+            },
+            {
+                method: "Pangkat Pecahan",
+                level: "Menengah",
+                q: "Nilai dari 27^(2/3) + 16^(3/4) adalah ...",
+                options: ["15", "17", "19", "21"],
+                correct: 1,
+                steps: [
+                    "1. 27^(2/3) = (3³)^(2/3) = 3² = 9.",
+                    "2. 16^(3/4) = (2⁴)^(3/4) = 2³ = 8. Jumlahnya = 9 + 8 = 17."
+                ]
+            },
+            {
+                method: "Persamaan Eksponen",
+                level: "Menengah",
+                q: "Nilai x yang memenuhi persamaan 3^(2x − 1) = 27 adalah ...",
+                options: ["1", "2", "3", "4"],
+                correct: 1,
+                steps: [
+                    "1. Samakan basis kedua ruas: 3^(2x − 1) = 3³.",
+                    "2. Samakan pangkatnya: 2x − 1 = 3 ⇒ 2x = 4 ⇒ x = 2."
+                ]
+            },
+            {
+                method: "Persamaan Eksponen",
+                level: "HOTS",
+                q: "Nilai x yang memenuhi 4^(x + 1) = 8^(x − 1) adalah ...",
+                options: ["3", "4", "5", "6"],
+                correct: 2,
+                steps: [
+                    "1. Ubah ke basis 2: (2²)^(x + 1) = (2³)^(x − 1) ⇒ 2^(2x + 2) = 2^(3x − 3).",
+                    "2. Samakan pangkat: 2x + 2 = 3x − 3 ⇒ x = 5."
+                ]
+            },
+            {
+                method: "Pertumbuhan Eksponensial",
+                level: "HOTS",
+                q: "Suatu koloni bakteri berjumlah 100 sel dan membelah menjadi 2 kali lipat setiap 30 menit. Banyak bakteri setelah 2 jam adalah ...",
+                options: ["400 sel", "800 sel", "1.600 sel", "3.200 sel"],
+                correct: 2,
+                steps: [
+                    "1. Dalam 2 jam (120 menit), terjadi pembelahan sebanyak t = 120 / 30 = 4 kali.",
+                    "2. N(4) = 100 × 2⁴ = 100 × 16 = 1.600 sel."
+                ]
+            },
+            {
+                method: "Peluruhan Eksponensial",
+                level: "HOTS",
+                q: "Massa suatu zat radioaktif mula-mula 80 gram dan meluruh menjadi setengahnya setiap 4 tahun. Sisa massa zat setelah 12 tahun adalah ...",
+                options: ["5 gram", "10 gram", "20 gram", "40 gram"],
+                correct: 1,
+                steps: [
+                    "1. Banyak periode peluruhan dalam 12 tahun: t = 12 / 4 = 3 periode.",
+                    "2. M(3) = 80 × (1/2)³ = 80 × (1/8) = 10 gram."
+                ]
+            }
+        ];
+
+        let evalIdx = 0;
+        let evalScore = 0;
+        let evalCorrect = 0;
+        let evalAnswered = false;
+        let evalHistory = [];
+
+        function popStickerToast(msg) {
+            const toast = document.getElementById('sticker-toast');
+            toast.textContent = msg;
+            toast.classList.remove('hidden');
+            clearTimeout(window._stickerTimer);
+            window._stickerTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3000);
+        }
+
+        function goToPage(pageNum) {
+            if (pageNum < 1 || pageNum > totalPages) return;
+            currentPage = pageNum;
+
+            for (let i = 1; i <= totalPages; i++) {
+                const pageEl = document.getElementById(`page-${i}`);
+                const navBtn = document.getElementById(`nav-btn-${i}`);
+                if (i === currentPage) {
+                    pageEl.classList.remove('hidden');
+                    pageEl.classList.add('flex');
+                    navBtn.className = "nav-pill px-3 py-2 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5 bg-gradient-to-r from-purple-600 to-pink-500 text-white shadow-md";
+                } else {
+                    pageEl.classList.add('hidden');
+                    pageEl.classList.remove('flex');
+                    navBtn.className = "nav-pill px-3 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 bg-white/10 hover:bg-white/20 text-purple-100";
+                }
+            }
+
+            document.getElementById('bottom-page-indicator').textContent = `Halaman ${currentPage} / ${totalPages}`;
+            document.getElementById('btn-prev-page').disabled = currentPage === 1;
+            document.getElementById('btn-next-page').disabled = currentPage === totalPages;
+
+            if (currentPage === 4) drawExpGraph();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function changePage(delta) {
+            goToPage(currentPage + delta);
+        }
+
+        function syncStudentIdentity() {
+            const name = document.getElementById('student-name').value.trim();
+            const cls = document.getElementById('student-class').value.trim();
+            const absen = document.getElementById('student-absen').value.trim();
+            const badge = document.getElementById('header-student-badge');
+            if (name) {
+                badge.textContent = `${name}${cls ? ' (' + cls + (absen ? '/' + absen : '') + ')' : ''}`;
+            } else {
+                badge.textContent = "Siswa: Belum diisi";
+            }
+        }
+
+        // Ambil Data Siswa dari Google Apps Script URL
+        async function fetchStudentsFromScript() {
+            const statusEl = document.getElementById('fetch-status-msg');
+            const wrapper = document.getElementById('fetched-student-wrapper');
+            const selectEl = document.getElementById('fetched-student-select');
+
+            statusEl.classList.remove('hidden');
+            statusEl.textContent = "⏳ Mengambil data siswa dari server Google Apps Script...";
+            statusEl.className = "text-xs font-semibold text-pink-200 animate-pulse";
+
+            try {
+                const res = await fetch(GOOGLE_SCRIPT_URL);
+                const data = await res.json();
+                const rows = Array.isArray(data) ? data : (data.data || data.students || []);
+
+                if (rows.length > 0) {
+                    fetchedStudentsList = rows;
+                    selectEl.innerHTML = `<option value="">-- Pilih Siswa (${rows.length} data ditemukan) --</option>` +
+                        rows.map((item, idx) => {
+                            const nama = item.nama || item.Nama || item.name || `Siswa ${idx + 1}`;
+                            const kelas = item.kelas || item.Kelas || item.class || "";
+                            return `<option value="${idx}">${nama}${kelas ? ' - ' + kelas : ''}</option>`;
+                        }).join('');
+                    wrapper.classList.remove('hidden');
+                    statusEl.textContent = `✅ Berhasil memuat ${rows.length} data siswa dari Google Sheets.`;
+                    statusEl.className = "text-xs font-bold text-emerald-300";
+                } else {
+                    statusEl.textContent = "ℹ️ Server terhubung, silakan ketik Nama Lengkap, Kelas, dan Nomor Absen pada kolom di bawah.";
+                    statusEl.className = "text-xs font-semibold text-pink-200";
+                }
+            } catch (err) {
+                statusEl.textContent = "ℹ️ Silakan isi identitas Nama Lengkap, Kelas, dan Nomor Absen secara manual pada kolom di bawah.";
+                statusEl.className = "text-xs font-semibold text-purple-200";
+            }
+        }
+
+        function applyFetchedStudent() {
+            const idx = document.getElementById('fetched-student-select').value;
+            if (idx === "") return;
+            const item = fetchedStudentsList[Number(idx)];
+            if (!item) return;
+
+            document.getElementById('student-name').value = item.nama || item.Nama || item.name || "";
+            document.getElementById('student-class').value = item.kelas || item.Kelas || item.class || "";
+            document.getElementById('student-absen').value = item.absen || item.Absen || item.no || "";
+            syncStudentIdentity();
+        }
+
+        function checkApersepsi(isRight, msg) {
+            const fb = document.getElementById('apersepsi-feedback');
+            fb.textContent = msg;
+            fb.className = isRight
+                ? "text-xs font-bold text-emerald-300 mt-1"
+                : "text-xs font-bold text-amber-300 mt-1";
+        }
+
+        // Simulator Kurva Eksponensial f(x) = k * a^x
+        function setExpPreset(k, a) {
+            document.getElementById('exp-k').value = k;
+            document.getElementById('exp-a').value = a;
+            drawExpGraph();
+        }
+
+        function drawExpGraph() {
+            const canvas = document.getElementById('exp-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const w = canvas.width;
+            const h = canvas.height;
+            const cx = w / 2;
+            const cy = h * 0.78;
+            const scaleX = 42;
+            const scaleY = 36;
+
+            const k = parseFloat(document.getElementById('exp-k').value) || 1;
+            const a = parseFloat(document.getElementById('exp-a').value) || 2;
+
+            document.getElementById('exp-k-val').textContent = k;
+            document.getElementById('exp-a-val').textContent = a;
+            document.getElementById('exp-formula-display').innerHTML = `f(x) = ${k} &middot; (${a})<sup>x</sup>`;
+
+            const descEl = document.getElementById('exp-behavior-desc');
+            if (a > 1) {
+                descEl.textContent = `Basis a = ${a} > 1: Kurva monoton naik (Pertumbuhan Eksponensial) dan memotong sumbu Y di titik (0, ${k}).`;
+            } else if (a < 1) {
+                descEl.textContent = `Basis 0 < a = ${a} < 1: Kurva monoton turun (Peluruhan Eksponensial) dan memotong sumbu Y di titik (0, ${k}).`;
+            } else {
+                descEl.textContent = `Basis a = 1: Fungsi bernilai konstan f(x) = ${k} berupa garis lurus mendatar.`;
+            }
+
+            // Update mini table
+            const xs = [-2, -1, 0, 1, 2];
+            document.getElementById('exp-table-row').innerHTML = `<td class="py-1 text-purple-300">f(x)</td>` +
+                xs.map(x => `<td>${Number((k * Math.pow(a, x)).toFixed(2))}</td>`).join('');
+
+            // Clear & Grid
+            ctx.clearRect(0, 0, w, h);
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, w, h);
+
+            ctx.strokeStyle = "#f3e8ff";
+            ctx.lineWidth = 1;
+            for (let gx = -4; gx <= 4; gx++) {
+                ctx.beginPath();
+                ctx.moveTo(cx + gx * scaleX, 0);
+                ctx.lineTo(cx + gx * scaleX, h);
+                ctx.stroke();
+            }
+            for (let gy = -2; gy <= 8; gy++) {
+                ctx.beginPath();
+                ctx.moveTo(0, cy - gy * scaleY);
+                ctx.lineTo(w, cy - gy * scaleY);
+                ctx.stroke();
+            }
+
+            // Axes
+            ctx.strokeStyle = "#581c87";
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(0, cy); ctx.lineTo(w, cy);
+            ctx.moveTo(cx, 0); ctx.lineTo(cx, h);
+            ctx.stroke();
+
+            // Labels
+            ctx.fillStyle = "#6b21a8";
+            ctx.font = "bold 10px JetBrains Mono";
+            for (let i = -4; i <= 4; i++) {
+                if (i !== 0) ctx.fillText(i, cx + i * scaleX - 4, cy + 14);
+            }
+            for (let j = 1; j <= 8; j++) {
+                ctx.fillText(j, cx + 6, cy - j * scaleY + 3);
+            }
+
+            // Plot Curve
+            const grad = ctx.createLinearGradient(0, 0, w, 0);
+            grad.addColorStop(0, "#9333ea");
+            grad.addColorStop(1, "#ec4899");
+            ctx.strokeStyle = grad;
+            ctx.lineWidth = 3.5;
+            ctx.beginPath();
+
+            let started = false;
+            for (let px = 0; px <= w; px += 2) {
+                const xVal = (px - cx) / scaleX;
+                const yVal = k * Math.pow(a, xVal);
+                const py = cy - yVal * scaleY;
+                if (py >= -50 && py <= h + 50) {
+                    if (!started) {
+                        ctx.moveTo(px, py);
+                        started = true;
+                    } else {
+                        ctx.lineTo(px, py);
+                    }
+                }
+            }
+            ctx.stroke();
+
+            // Y-intercept point (0, k)
+            const y0Px = cy - k * scaleY;
+            ctx.fillStyle = "#db2777";
+            ctx.beginPath();
+            ctx.arc(cx, y0Px, 6, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = "#ffffff";
+            ctx.lineWidth = 2;
+            ctx.stroke();
+            ctx.fillStyle = "#831843";
+            ctx.fillText(`(0, ${k})`, cx + 9, y0Px - 6);
+        }
+
+        // Kontrol Balik Semua / Reset Semua 8 Kartu Sifat Eksponen
+        function flipAllSifatCards(shouldFlip) {
+            document.querySelectorAll('.sifat-card-inner').forEach(card => {
+                if (shouldFlip) {
+                    card.classList.add('is-flipped');
+                } else {
+                    card.classList.remove('is-flipped');
+                }
+            });
+        }
+
+        // Evaluasi Logic
+        function renderEvalQuestion() {
+            const item = evalQuestions[evalIdx];
+            evalAnswered = false;
+            document.getElementById('eval-counter').textContent = `Soal ${evalIdx + 1} / ${evalQuestions.length}`;
+            document.getElementById('eval-progress').style.width = `${((evalIdx + 1) / evalQuestions.length) * 100}%`;
+            document.getElementById('eval-method-tag').textContent = item.method;
+            document.getElementById('eval-level-tag').textContent = `Level: ${item.level}`;
+            document.getElementById('eval-question-text').textContent = item.q;
+            document.getElementById('eval-explanation-box').classList.add('hidden');
+            document.getElementById('btn-eval-next').disabled = true;
+            document.getElementById('btn-eval-next').textContent = evalIdx === evalQuestions.length - 1 ? "Lihat Rekap Nilai" : "Soal Berikutnya →";
+
+            const letters = ['A', 'B', 'C', 'D'];
+            document.getElementById('eval-options-grid').innerHTML = item.options.map((opt, idx) => `
+                <button type="button" id="eval-opt-${idx}" onclick="selectEvalOption(${idx})" class="flex items-center gap-3 p-3.5 rounded-xl border-2 border-purple-100 hover:border-pink-500 bg-white text-left transition">
+                    <span class="w-8 h-8 rounded-lg bg-purple-100 text-purple-800 font-extrabold text-xs flex items-center justify-center shrink-0">${letters[idx]}</span>
+                    <span class="font-math text-sm font-bold text-slate-800">${opt}</span>
+                </button>
+            `).join('');
+        }
+
+        function selectEvalOption(chosenIdx) {
+            if (evalAnswered) return;
+            evalAnswered = true;
+            const item = evalQuestions[evalIdx];
+            const isCorrect = chosenIdx === item.correct;
+
+            if (isCorrect) {
+                evalCorrect++;
+                evalScore += 10;
+            }
+            document.getElementById('eval-score-badge').textContent = `Skor: ${evalScore}`;
+
+            evalHistory.push({
+                no: evalIdx + 1,
+                q: item.q,
+                chosen: item.options[chosenIdx],
+                answer: item.options[item.correct],
+                isCorrect,
+                steps: item.steps
+            });
+
+            item.options.forEach((_, idx) => {
+                const btn = document.getElementById(`eval-opt-${idx}`);
+                btn.disabled = true;
+                if (idx === item.correct) {
+                    btn.className = "flex items-center gap-3 p-3.5 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-left";
+                } else if (idx === chosenIdx && !isCorrect) {
+                    btn.className = "flex items-center gap-3 p-3.5 rounded-xl border-2 border-rose-500 bg-rose-50 text-left";
+                } else {
+                    btn.classList.add('opacity-50');
+                }
+            });
+
+            const expBox = document.getElementById('eval-explanation-box');
+            const fbTitle = document.getElementById('eval-feedback-title');
+            fbTitle.textContent = isCorrect ? "✓ Jawaban Benar! (+10 Poin)" : "✕ Kurang Tepat. Perhatikan Pembahasan:";
+            fbTitle.className = isCorrect ? "text-xs sm:text-sm font-extrabold text-emerald-700 mb-1" : "text-xs sm:text-sm font-extrabold text-rose-700 mb-1";
+            document.getElementById('eval-steps-text').innerHTML = item.steps.map(s => `<p>${s}</p>`).join('');
+            expBox.classList.remove('hidden');
+            document.getElementById('btn-eval-next').disabled = false;
+        }
+
+        function nextEvalQuestion() {
+            if (!evalAnswered) return;
+            if (evalIdx < evalQuestions.length - 1) {
+                evalIdx++;
+                renderEvalQuestion();
+            } else {
+                document.getElementById('eval-active-box').classList.add('hidden');
+                document.getElementById('eval-summary-box').classList.remove('hidden');
+                document.getElementById('eval-final-score').textContent = evalScore;
+                document.getElementById('eval-final-correct').textContent = `${evalCorrect} / ${evalQuestions.length}`;
+                document.getElementById('eval-summary-msg').textContent = evalScore >= 80
+                    ? "Luar biasa! Kamu telah menguasai materi Eksponen Kelas X dengan sangat baik bersama Kak Nadiva Angel."
+                    : "Tetap semangat! Tinjau kembali sifat eksponen pada halaman 5 dan pembahasan soal.";
+            }
+        }
+
+        function resetEvaluasi() {
+            evalIdx = 0;
+            evalScore = 0;
+            evalCorrect = 0;
+            evalHistory = [];
+            document.getElementById('eval-score-badge').textContent = "Skor: 0";
+            document.getElementById('eval-active-box').classList.remove('hidden');
+            document.getElementById('eval-summary-box').classList.add('hidden');
+            renderEvalQuestion();
+        }
+
+        function selectRefleksiMood(btn, label) {
+            selectedRefMood = label;
+            document.querySelectorAll('.ref-mood-btn').forEach(b => {
+                b.className = "ref-mood-btn p-3 rounded-xl bg-white/10 hover:bg-white/20 border border-pink-300/25 text-xs font-bold text-white transition";
+            });
+            btn.className = "ref-mood-btn p-3 rounded-xl bg-gradient-to-r from-purple-600 to-pink-500 border border-white text-xs font-extrabold text-white shadow-md transition";
+        }
+
+        async function submitToGoogleSheets() {
+            const name = document.getElementById('student-name').value.trim();
+            const cls = document.getElementById('student-class').value.trim();
+            const absen = document.getElementById('student-absen').value.trim();
+            const statusEl = document.getElementById('sheets-submit-status');
+
+            if (!name || !cls) {
+                statusEl.textContent = "⚠️ Harap lengkapi Nama Lengkap dan Kelas pada Halaman 1 (Panduan e-LKPD) terlebih dahulu.";
+                statusEl.className = "text-xs font-bold text-amber-300";
+                return;
+            }
+
+            const payload = {
+                tutor: "NADIVA ANGEL",
+                materi: "Eksponen Kelas X",
+                nama: name,
+                kelas: `${cls}${absen ? ' / Absen ' + absen : ''}`,
+                skor: `${evalScore} (${evalCorrect}/10 Benar)`,
+                pemahaman: selectedRefMood || "Belum dipilih",
+                metodeFavorit: document.getElementById('ref-favorite-method').value.trim() || "-",
+                tantangan: document.getElementById('ref-challenge-note').value.trim() || "-"
+            };
+
+            statusEl.textContent = "⏳ Mengirim rekap hasil e-LKPD Eksponen ke server Google Sheets...";
+            statusEl.className = "text-xs font-bold text-pink-200 animate-pulse";
+
+            try {
+                await fetch(GOOGLE_SCRIPT_URL, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: { "Content-Type": "text/plain;charset=utf-8" },
+                    body: JSON.stringify(payload)
+                });
+                statusEl.textContent = "✅ Berhasil! Data hasil belajar dan refleksimu sudah terkirim ke rekap Kak NADIVA ANGEL.";
+                statusEl.className = "text-xs font-bold text-emerald-300";
+            } catch (err) {
+                statusEl.textContent = "❌ Gagal mengirim data. Pastikan koneksi internet aktif lalu coba kembali.";
+                statusEl.className = "text-xs font-bold text-rose-300";
+            }
+        }
+
+        function printLkpdPdf() {
+            const name = document.getElementById('student-name').value.trim() || "Siswa SMA Kelas X";
+            const cls = document.getElementById('student-class').value.trim() || "-";
+            const absen = document.getElementById('student-absen').value.trim();
+
+            document.getElementById('print-timestamp').textContent = new Date().toLocaleDateString('id-ID', {
+                weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+            });
+            document.getElementById('print-student-name').textContent = name;
+            document.getElementById('print-student-class').textContent = `${cls}${absen ? ' / Absen ' + absen : ''}`;
+            document.getElementById('print-eval-score').textContent = `${evalScore} Poin (${evalCorrect}/10 Benar)`;
+            document.getElementById('print-ref-mood').textContent = selectedRefMood || "-";
+            document.getElementById('print-ref-method').textContent = document.getElementById('ref-favorite-method').value.trim() || "-";
+            document.getElementById('print-ref-challenge').textContent = document.getElementById('ref-challenge-note').value.trim() || "-";
+
+            const historyMap = new Map(evalHistory.map(h => [h.no, h]));
+            document.getElementById('print-eval-list').innerHTML = evalQuestions.map((item, idx) => {
+                const no = idx + 1;
+                const rec = historyMap.get(no);
+                const status = rec
+                    ? (rec.isCorrect ? `<span style="color:#059669;font-weight:700;">[Benar: ${rec.chosen}]</span>` : `<span style="color:#e11d48;font-weight:700;">[Salah: ${rec.chosen}]</span>`)
+                    : `<span style="color:#64748b;">[Belum dijawab]</span>`;
+                return `
+                    <div class="print-avoid-break" style="border:1px solid #cbd5e1; border-radius:6px; padding:8px; margin-bottom:8px;">
+                        <p style="margin:0 0 4px 0; font-weight:700;">${no}. ${item.q} ${status}</p>
+                        <p style="margin:0 0 4px 0; color:#6b21a8; font-weight:700;">Kunci: ${item.options[item.correct]}</p>
+                        <div style="color:#334155;">${item.steps.map(s => `<p style="margin:1px 0;">${s}</p>`).join('')}</div>
+                    </div>
+                `;
+            }).join('');
+
+            window.print();
+        }
+
+        window.onload = function () {
+            lucide.createIcons();
+            goToPage(1);
+            renderEvalQuestion();
+            drawExpGraph();
+        };
+    </script>
+</body>
+</html>
